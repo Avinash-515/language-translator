@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Announcements Archive</title>
+</head>
+<body>
+  <div class="container">
+    <h2>Archive of Announcements</h2>
+    {% if new_announcement %}
+      <div style="background:#dff0d8;color:#3c763d;padding:10px;border-radius:5px;margin-bottom:15px;">
+        New announcement translated for you: <b>{{ new_announcement }}</b>
+      </div>
+    {% endif %}
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Original</th>
+        <th>Language</th>
+        <th>Translated</th>
+        <th>Timestamp</th>
+        <th>Feedback</th>
+      </tr>
+      {% for ann in announcements %}
+      <tr>
+        <td>{{ ann.id }}</td>
+        <td>
+          {% if ann.is_admin %}
+            <span style="color:#007bff;font-weight:bold;">[Admin]</span>
+          {% endif %}
+          {{ ann.content }}
+        </td>
+        <td>{{ ann.language }}</td>
+        <td>{{ ann.translated }}</td>
+        <td>{{ ann.timestamp }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('feedback', announcement_id=ann.id) }}">
+            <input type="number" name="feedback" min="1" max="5" value="{{ ann.feedback }}" required>
+            <button type="submit">Rate</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('index') }}">Back</a> | <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</body>
+</html>

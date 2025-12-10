@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Public Announcements</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ session['username'] }}!</h2>
+    <a href="{{ url_for('logout') }}" style="float:right;">Logout</a>
+    <h3>Enter Announcement</h3>
+    <form method="POST">
+      <label for="content">Announcement:</label>
+      <textarea name="content" rows="4" placeholder="Type announcement here..."></textarea>
+      <label for="language">Select Language:</label>
+      <select name="language">
+        <option value="te">Telugu</option>
+        <option value="hi">Hindi</option>
+        <option value="ta">Tamil</option>
+        <option value="kn">Kannada</option>
+        <option value="ml">Malayalam</option>
+      </select>
+      <button type="submit">Translate & Save</button>
+    </form>
+    <br>
+    <a href="{{ url_for('archive') }}">View Archive</a>
+  </div>
+</body>
+</html>
